@@ -1,65 +1,101 @@
-import Image from "next/image";
+// app/page.tsx
+"use client";
+import { motion } from "framer-motion";
 
-export default function Home() {
+export default function ArtFusion() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-gradient-to-b from-gray-900 via-purple-900 to-black text-white">
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center h-screen text-center relative overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          className="absolute inset-0 w-full h-full object-cover opacity-30"
+        >
+          <source src="/art.mp4" type="video/mp4" />
+        </video>
+        <div className="z-10">
+          <motion.h1
+            initial={{ opacity: 0, y: -50 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            className="text-6xl font-bold mb-4"
+          >
+            ArtFusion
+          </motion.h1>
+          <p className="text-lg text-gray-200">
+            Where imagination meets creation ✨
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </section>
+
+      {/* About Section */}
+      <section className="py-20 px-6 text-center bg-black/60 backdrop-blur-md">
+        <motion.h2
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+          className="text-4xl font-semibold mb-6"
+        >
+          About the Artist
+        </motion.h2>
+        <p className="max-w-2xl mx-auto text-gray-300 text-lg">
+          Welcome to <span className="text-purple-400 font-semibold">ArtFusion</span>, 
+          a journey into colors, emotions, and imagination. I’m a digital artist who loves
+          blending modern design with surreal creativity to express stories that touch hearts.
+        </p>
+      </section>
+
+      {/* Gallery Section */}
+      <section className="py-20 px-6 bg-gradient-to-t from-gray-950 to-purple-900">
+        <h2 className="text-4xl font-semibold text-center mb-10">Gallery</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          {["a.jpg", "a1.jpg", "a2.jpg", "a3.jpg", "a4.jpg", "a5.jpg"].map(
+            (img, i) => (
+              <motion.div
+                key={i}
+                whileHover={{ scale: 1.05 }}
+                className="relative rounded-xl overflow-hidden shadow-lg group"
+              >
+                <img
+                  src={`/${img}`}
+                  alt="Artwork"
+                  className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                  <p className="text-white font-medium">Artwork #{i + 1}</p>
+                </div>
+              </motion.div>
+            )
+          )}
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section className="py-20 bg-black/70 text-center">
+        <h2 className="text-4xl font-semibold mb-6">Contact</h2>
+        <p className="text-gray-300 mb-4">Let’s collaborate or just say hello 👋</p>
+        <div className="flex justify-center gap-6">
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:artist@artfusion.com"
+            className="px-6 py-3 bg-purple-600 hover:bg-purple-700 rounded-full text-white font-medium transition"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
+            Email Me
           </a>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#"
+            className="px-6 py-3 bg-gray-700 hover:bg-gray-800 rounded-full text-white font-medium transition"
           >
-            Documentation
+            Instagram
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="text-center py-6 text-gray-500 bg-black/80 text-sm">
+        © 2025 ArtFusion | Designed by <span className="text-purple-400">Your Name</span>
+      </footer>
+    </main>
   );
 }
